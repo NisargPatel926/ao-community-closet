@@ -112,7 +112,7 @@ test("the whole borrowing flow", async () => {
 
   // borrowed items are visible but can't be checked out
   h = (await marcus.get("/")).html;
-  assert.match(h, /BORROWED/);
+  assert.match(h, /class="sign">On loan/);
   assert.match(h, /With Jess until Dec 9/);
   assert.match((await marcus.post("/cart/add/1", { back: "/" })).html, /already borrowing/);
   assert.ok(!(await marcus.get("/cart")).html.includes("Cozy grey hoodie"), "dropped from Marcus's cart");
@@ -132,11 +132,11 @@ test("the whole borrowing flow", async () => {
   assert.match((await jess.get("/inbox")).html, /said yes to lending you the/);
   assert.match((await priya.post("/items/1/delete")).html, /can&#39;t remove something while it&#39;s borrowed/);
   assert.match((await priya.post("/loans/1/returned")).html, /Back in the closet/);
-  assert.equal(((await marcus.get("/")).html.match(/class="stamp"/g) || []).length, 1, "only the jacket is still out");
+  assert.equal(((await marcus.get("/")).html.match(/class="sign"/g) || []).length, 1, "only the jacket is still out");
 
   // decline puts it back
   await marcus.post("/loans/2/decline");
-  assert.ok(!(await jess.get("/")).html.includes('class="stamp"'));
+  assert.ok(!(await jess.get("/")).html.includes('class="sign"'));
   assert.match((await jess.get("/inbox")).html, /can't lend you the/);
 
   // deleting your own item, and open-redirect guard

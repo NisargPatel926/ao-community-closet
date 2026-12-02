@@ -63,7 +63,7 @@ Local mode needs no Turso or Netlify account.
 2. **Listing**: name, description, category, size, condition, optional house rules, and 1–4 photos. The browser shrinks photos to 1600px JPEGs before uploading, because Netlify functions accept about 6 MB per request.
 3. **Browse**: search (name, description, owner, category), filter (category, size, "available now"), sort (newest, A–Z, owner, available first).
 4. **Borrowing**: add to cart, then check out with dates and a note. In **one database transaction**, each item is marked `borrowed`, a `loans` row is created and the owner gets a notification. Two friends can't grab the same thing.
-5. **Borrowed items** still show on the browse page with a BORROWED stamp and "With Jess until Dec 9", but can't be added to a cart.
+5. **Borrowed items** still show on the browse page with an "On loan" sign and "With Jess until Dec 9", but can't be added to a cart.
 6. **Inbox**: owners can say "Sounds good" (approve), "Sorry, can't right now" (decline, which frees the item) or "Got it back" (returned, which frees the item). The borrower is notified each time.
 
 ## Database
